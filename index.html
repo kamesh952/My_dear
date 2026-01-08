@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Love Letter for Jayasudha</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Poppins:wght@300;400;600&family=Caveat:wght@700&family=Satisfy&display=swap" rel="stylesheet">
+    <style>
+        /* MOBILE-ONLY STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-x: hidden;
+            touch-action: pan-y;
+        }
+        
+        /* Hide on desktop */
+        @media (min-width: 768px) {
+            body::before {
+                content: "This design is for mobile only. Please view on a mobile device.";
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                font-size: 24px;
+                color: white;
+                background: rgba(0, 0, 0, 0.8);
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 1000;
+                padding: 20px;
+            }
+        }
+        
+        .card-container {
+            width: 100%;
+            max-width: 400px;
+            height: 85vh;
+            max-height: 700px;
+            perspective: 1200px;
+            position: relative;
+        }
+        
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 25px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+        
+        /* FRONT CARD - Pink Theme */
+        .card-front {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            text-align: center;
+            z-index: 2;
+        }
+        
+        /* BACK CARD - Floral Theme */
+        .card-back {
+            background: linear-gradient(135deg, #fff9fb 0%, #ffeef6 100%);
+            color: #5a3d5c;
+            transform: rotateY(180deg);
+            overflow-y: auto;
+        }
+        
+        .flipped {
+            transform: rotateY(180deg);
+        }
+        
+        /* FRONT CARD STYLES */
+        .front-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 24px;
+            animation: floatHeart 8s linear infinite;
+        }
+        
+        .profile-container {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 8px solid rgba(255, 255, 255, 0.9);
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #fffacd;
+            margin: 10px 0;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            line-height: 1.1;
+        }
+        
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .date {
+            font-size: 1.3rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px 25px;
+            border-radius: 30px;
+            margin: 15px 0;
+            font-family: 'Caveat', cursive;
+            backdrop-filter: blur(5px);
+        }
+        
+        .tap-instruction {
+            position: absolute;
+            bottom: 30px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            animation: pulse 2s infinite;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* BACK CARD - FLORAL STYLES */
+        .floral-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.7;
+        }
+        
+        .flower {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.6;
+            animation: floatFlower 20s linear infinite;
+        }
+        
+        .letter-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .letter-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #ff8fa3;
+            position: relative;
+        }
+        
+        .letter-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.8rem;
+            color: #e75480;
+            margin-bottom: 5px;
+        }
+        
+        .letter-date {
+            font-size: 1.2rem;
+            color: #9d6b86;
+            font-style: italic;
+        }
+        
+        .letter-content {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            margin: 10px 0;
+            line-height: 1.7;
+            font-size: 1.15rem;
+            font-family: 'Satisfy', cursive;
+            text-align: justify;
+            overflow-y: auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .letter-content p {
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .show-content p {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .letter-content p:nth-child(1) { animation-delay: 0.3s; }
+        .letter-content p:nth-child(2) { animation-delay: 0.6s; }
+        .letter-content p:nth-child(3) { animation-delay: 0.9s; }
+        .letter-content p:nth-child(4) { animation-delay: 1.2s; }
+        .letter-content p:nth-child(5) { animation-delay: 1.5s; }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #e75480;
+            text-align: right;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed #ff8fa3;
+            opacity: 0;
+        }
+        
+        .show-signature {
+            animation: fadeIn 1s ease 2s forwards;
+        }
+        
+        .back-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 14px;
+            background: linear-gradient(to right, #e75480, #ff8fa3);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .close-btn {
+            background: linear-gradient(to right, #5d8aa8, #7bb4d6);
+        }
+        
+        /* ANIMATIONS */
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes floatFlower {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(0.8);
+            }
+            25% {
+                transform: translate(40px, 30px) rotate(90deg) scale(1);
+            }
+            50% {
+                transform: translate(20px, 60px) rotate(180deg) scale(0.9);
+            }
+            75% {
+                transform: translate(-30px, 30px) rotate(270deg) scale(1.1);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg) scale(0.8);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Custom scrollbar for mobile */
+        .letter-content::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        .letter-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .letter-content::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #e75480, #ff8fa3);
+            border-radius: 10px;
+        }
+        
+        /* Swipe hint */
+        .swipe-hint {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.5rem;
+            animation: swipeHint 3s infinite;
+            display: none;
+        }
+        
+        @keyframes swipeHint {
+            0%, 100% { transform: translateX(0); opacity: 0.7; }
+            50% { transform: translateX(10px); opacity: 1; }
+        }
+        
+        /* Responsive adjustments for very small screens */
+        @media (max-height: 700px) {
+            .card-container {
+                height: 80vh;
+            }
+            
+            .profile-container {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .name {
+                font-size: 3rem;
+            }
+            
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .letter-content {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-height: 600px) {
+            .card-container {
+                height: 75vh;
+            }
+            
+            .profile-container {
+                width: 120px;
+                height: 120px;
+                margin: 15px 0;
+            }
+            
+            .name {
+                font-size: 2.8rem;
+            }
+            
+            .title {
+                font-size: 2.2rem;
+            }
+            
+            .letter-title {
+                font-size: 2.5rem;
+            }
+            
+            .letter-content {
+                font-size: 1rem;
+                padding: 12px;
+            }
+            
+            .signature {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="card" id="card">
+            <!-- FRONT CARD -->
+            <div class="card-front">
+                <div class="hearts-bg" id="heartsBg"></div>
+                <div class="front-content">
+                    <h1 class="title">My Dearest</h1>
+                    
+                    <div class="profile-container">
+                        <img src="image.jpeg" 
+                             alt="Jayasudha"
+                             class="profile-pic">
+                    </div>
+                    
+                    <div class="name">Jayasudha VT</div>
+                    <div class="date">January 7th, 2026</div>
+                    <p style="font-size: 1.3rem; margin-top: 10px; font-family: 'Caveat', cursive;">
+                        A love letter just for you
+                    </p>
+                    
+                    <div class="tap-instruction">
+                        <i class="fas fa-hand-point-up"></i> Tap to open letter
+                    </div>
+                </div>
+            </div>
+            
+            <!-- BACK CARD WITH FLOWERS -->
+            <div class="card-back">
+                <div class="floral-bg" id="floralBg"></div>
+                
+                <div class="letter-container">
+                    <div class="letter-header">
+                        <div class="letter-title">My Dearest Jayasudha,</div>
+                        <div class="letter-date">January 7th, 2026</div>
+                    </div>
+                    
+                    <div class="letter-content" id="letterContent">
+                        <p>My love, as I write this, my heart overflows with emotions words can't capture. You've painted my world with colors I never knew existed.</p>
+                        
+                        <p>I remember our first meeting like it was yesterday. Your smile, that radiant glow lighting up even the darkest days, captured my heart instantly.</p>
+                        
+                        <p>You are my strength when I'm weak, my comfort when troubled, my joy in happiness. Your kindness touches everyone, your intelligence inspires me, and your love completes me.</p>
+                        
+                        <p>Today, I promise to love you more with each sunrise, stand by you through every storm, laugh with you in joy, and hold you close when you need comfort.</p>
+                        
+                        <p>You're not just my girlfriend; you're my best friend, confidante, partner in every adventure, and the love of my life. With you, I've found home in a person.</p>
+                    </div>
+                    
+                    <div class="signature" id="signature">
+                        With all my love, forever<br>
+                        Your loving partner
+                    </div>
+                    
+                    <div class="back-buttons">
+                        <button class="action-btn" id="musicBtn">
+                            <i class="fas fa-music"></i> Music
+                        </button>
+                        <button class="action-btn close-btn" id="closeBtn">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="action-btn" id="heartBtn">
+                            <i class="fas fa-heart"></i> Love
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="audio.m4a" type="audio/mpeg">
+    </audio>
+    
+    <audio id="heartSound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-heartbeat-love-883.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const card = document.getElementById('card');
+            const heartsBg = document.getElementById('heartsBg');
+            const floralBg = document.getElementById('floralBg');
+            const closeBtn = document.getElementById('closeBtn');
+            const musicBtn = document.getElementById('musicBtn');
+            const heartBtn = document.getElementById('heartBtn');
+            const letterContent = document.getElementById('letterContent');
+            const signature = document.getElementById('signature');
+            const bgMusic = document.getElementById('bgMusic');
+            const heartSound = document.getElementById('heartSound');
+            
+            let musicPlaying = false;
+            let isCardOpen = false;
+            
+            // Create floating hearts for front
+            function createHearts() {
+                const heartIcons = ['❤️', '💖', '💗', '💓', '💞', '💕'];
+                for (let i = 0; i < 20; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 8 + 's';
+                    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    heart.style.color = `rgba(255, 255, 255, ${Math.random() * 0.5 + 0.3})`;
+                    heartsBg.appendChild(heart);
+                }
+            }
+            
+            // Create floating flowers for back
+            function createFlowers() {
+                const flowerIcons = ['🌸', '🌺', '🌷', '🌹', '💐', '🌼', '🌻'];
+                for (let i = 0; i < 12; i++) {
+                    const flower = document.createElement('div');
+                    flower.className = 'flower';
+                    flower.innerHTML = flowerIcons[Math.floor(Math.random() * flowerIcons.length)];
+                    flower.style.left = Math.random() * 100 + '%';
+                    flower.style.top = Math.random() * 100 + '%';
+                    flower.style.animationDelay = Math.random() * 10 + 's';
+                    flower.style.fontSize = (Math.random() * 30 + 30) + 'px';
+                    flower.style.color = `hsl(${Math.random() * 60 + 300}, 70%, 65%)`;
+                    floralBg.appendChild(flower);
+                }
+            }
+            
+            // Open card function
+            function openCard() {
+                card.classList.add('flipped');
+                isCardOpen = true;
+                
+                // Animate letter content
+                setTimeout(() => {
+                    letterContent.classList.add('show-content');
+                    signature.classList.add('show-signature');
+                }, 500);
+                
+                // Try to play background music
+                playBackgroundMusic();
+            }
+            
+            // Close card function
+            function closeCard() {
+                card.classList.remove('flipped');
+                isCardOpen = false;
+                
+                // Reset animations
+                letterContent.classList.remove('show-content');
+                signature.classList.remove('show-signature');
+                
+                // Pause music
+                if (musicPlaying) {
+                    bgMusic.pause();
+                    musicPlaying = false;
+                    musicBtn.innerHTML = '<i class="fas fa-music"></i> Music';
+                }
+            }
+            
+            // Play background music
+            function playBackgroundMusic() {
+                bgMusic.play().then(() => {
+                    musicPlaying = true;
+                    musicBtn.innerHTML = '<i class="fas fa-pause"></i> Music';
+                }).catch(e => {
+                    console.log("Music playback prevented:", e);
+                    // Show instruction on button
+                    musicBtn.innerHTML = '<i class="fas fa-exclamation-circle"></i> Tap';
+                    setTimeout(() => {
+                        if (isCardOpen) {
+                            musicBtn.innerHTML = '<i class="fas fa-music"></i> Music';
+                        }
+                    }, 2000);
+                });
+            }
+            
+            // Toggle music
+            function toggleMusic() {
+                if (musicPlaying) {
+                    bgMusic.pause();
+                    musicPlaying = false;
+                    musicBtn.innerHTML = '<i class="fas fa-music"></i> Music';
+                } else {
+                    playBackgroundMusic();
+                }
+            }
+            
+            // Play heart sound
+            function playHeartSound() {
+                heartSound.currentTime = 0;
+                heartSound.play().catch(e => console.log("Sound play prevented"));
+                
+                // Create floating hearts effect
+                for (let i = 0; i < 5; i++) {
+                    const heart = document.createElement('div');
+                    heart.style.position = 'absolute';
+                    heart.style.fontSize = '30px';
+                    heart.style.color = '#e75480';
+                    heart.style.zIndex = '100';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 80 + 10 + '%';
+                    heart.style.bottom = '20%';
+                    heart.style.animation = `floatHeart 4s linear forwards`;
+                    document.querySelector('.card-back').appendChild(heart);
+                    
+                    // Remove heart after animation
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 4000);
+                }
+            }
+            
+            // Event Listeners
+            card.addEventListener('click', function(e) {
+                if (!isCardOpen && !e.target.closest('.action-btn')) {
+                    openCard();
+                }
+            });
+            
+            closeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closeCard();
+            });
+            
+            musicBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleMusic();
+            });
+            
+            heartBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                playHeartSound();
+                heartBtn.innerHTML = '<i class="fas fa-heart"></i> Loved!';
+                setTimeout(() => {
+                    heartBtn.innerHTML = '<i class="fas fa-heart"></i> Love';
+                }, 1000);
+            });
+            
+            // Touch swipe support for mobile
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            card.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+            
+            card.addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const swipeDistance = touchEndX - touchStartX;
+                
+                // Swipe left to close (only if card is open)
+                if (swipeDistance < -swipeThreshold && isCardOpen) {
+                    closeCard();
+                }
+                // Swipe right to open (only if card is closed)
+                else if (swipeDistance > swipeThreshold && !isCardOpen) {
+                    openCard();
+                }
+            }
+            
+            // Initialize
+            createHearts();
+            createFlowers();
+            
+            // Show hint for swipe after 5 seconds if card hasn't been opened
+            setTimeout(() => {
+                if (!isCardOpen) {
+                    const swipeHint = document.createElement('div');
+                    swipeHint.className = 'swipe-hint';
+                    swipeHint.innerHTML = '💖';
+                    document.querySelector('.card-front').appendChild(swipeHint);
+                    swipeHint.style.display = 'block';
+                }
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
